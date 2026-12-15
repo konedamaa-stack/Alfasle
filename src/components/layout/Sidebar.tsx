@@ -361,13 +361,13 @@ export function Sidebar({
   return (
     <>
       {/* Desktop Persistent Sidebar */}
-      <aside className="w-64 shrink-0 bg-white border-r border-slate-200 p-4 flex flex-col justify-between hidden md:flex min-h-[calc(100vh-65px)] shadow-sm">
+      <aside className="w-64 shrink-0 bg-white border-r border-slate-200 p-4 flex flex-col justify-between hidden md:flex min-h-[calc(100vh-65px)] shadow-sm print:hidden">
         {renderSidebarContent(false)}
       </aside>
 
       {/* Mobile Slide-Over Drawer with Backdrop */}
       {isOpenMobile && (
-        <div className="fixed inset-0 z-50 md:hidden animate-fadeIn">
+        <div className="fixed inset-0 z-50 md:hidden animate-fadeIn print:hidden">
           {/* Backdrop Blur Overlay */}
           <div
             onClick={onCloseMobile}

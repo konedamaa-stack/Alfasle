@@ -165,7 +165,7 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between shadow-sm">
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between shadow-sm print:hidden">
       {/* Brand Logo & Mobile Drawer Toggle */}
       <div className="flex items-center gap-2.5 sm:gap-3">
         {onToggleMobileMenu && (

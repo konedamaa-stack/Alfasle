@@ -117,7 +117,7 @@ export function MainAppLayout({ onLogout }: MainAppLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-500 selection:text-white print:bg-white print:block">
       {/* Top Navbar with quick logout/switch to landing page */}
       <Navbar
         onLogoutToLanding={onLogout}
@@ -130,7 +130,7 @@ export function MainAppLayout({ onLogout }: MainAppLayoutProps) {
       />
 
       {/* Main App Layout */}
-      <div className="flex-1 flex max-w-[1600px] w-full mx-auto">
+      <div className="flex-1 flex max-w-[1600px] w-full mx-auto print:block print:max-w-none">
         {/* Left Sidebar (Desktop + Mobile Drawer) */}
         <Sidebar
           activeTab={activeTab}
@@ -141,7 +141,7 @@ export function MainAppLayout({ onLogout }: MainAppLayoutProps) {
         />
 
         {/* Content Area */}
-        <main className="flex-1 p-3 sm:p-6 md:p-8 overflow-y-auto max-h-[calc(100vh-65px)] pb-24 md:pb-8">
+        <main className="flex-1 p-3 sm:p-6 md:p-8 overflow-y-auto max-h-[calc(100vh-65px)] pb-24 md:pb-8 print:overflow-visible print:max-h-none print:p-0 print:pb-0">
           {/* SUPER ADMIN DEDICATED CONSOLE TAB */}
           {activeTab === "superadmin" && currentUser.role === "SUPER_ADMIN" && (
             <SuperAdminDashboard
@@ -360,7 +360,7 @@ export function MainAppLayout({ onLogout }: MainAppLayoutProps) {
       />
 
       {/* Mobile Bottom Navigation Bar (Fixed for quick 1-tap thumb navigation) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-xl border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-lg safe-area-bottom">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-xl border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-lg safe-area-bottom print:hidden">
         <button
           onClick={() => setActiveTab(currentUser.role === "SUPER_ADMIN" ? "superadmin" : "dashboard")}
           className={`flex flex-col items-center gap-0.5 p-1.5 rounded-xl transition-all ${
